@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHONE_HACKER_404 v5.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#000;color:#fff;font-family:"Courier New",monospace}
+button,input{font-family:inherit}
+.game{max-width:900px;margin:auto;border:1px solid #777;padding:20px;background:#050505;box-shadow:0 0 25px #222}
+header{text-align:center;border-bottom:1px solid #777;padding-bottom:15px;margin-bottom:20px}
+h1{font-size:28px;letter-spacing:3px;margin:5px}
+.subtitle{color:#aaa;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat{border:1px solid #555;padding:10px;text-align:center}
+.stat span{display:block;color:#aaa;font-size:11px;margin-bottom:6px}
+.stat strong{font-size:20px}
+.panel{border:1px solid #555;padding:15px;margin-bottom:15px;background:#080808}
+.panel h2{font-size:15px;margin-top:0;border-bottom:1px solid #444;padding-bottom:8px}
+.screen{min-height:100px;padding:15px;background:#000;border:1px solid #444;margin-bottom:12px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+button{background:#000;border:1px solid #aaa;color:#fff;padding:10px 14px;cursor:pointer;margin:4px;transition:.15s}
+button:hover:not(:disabled){background:#fff;color:#000}
+button:disabled{opacity:.35;cursor:not-allowed}
+.buttons{display:flex;flex-wrap:wrap;gap:5px}
+.progress{width:100%;height:8px;border:1px solid #777;background:#111;margin-top:10px}
+.progress-inner{height:100%;width:0%;background:#fff;transition:width .2s}
+.challenge-title{font-size:18px;margin-bottom:10px}
+.challenge-info{color:#aaa;font-size:13px;margin-bottom:12px}
+.sequence{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sequence button{min-width:42px;font-size:18px}
+input{background:#000;color:#fff;border:1px solid #aaa;padding:10px;outline:none;width:min(100%,260px);margin:5px;font-size:16px}
+input:focus{border-color:#fff;box-shadow:0 0 5px #777}
+.log{height:180px;overflow-y:auto;background:#000;border:1px solid #444;padding:10px;font-size:12px;line-height:1.6}
+.log div{border-bottom:1px solid #222;padding:2px 0}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.shop-item{border:1px solid #555;padding:10px}
+.shop-item strong{display:block;margin-bottom:5px}
+.small{font-size:11px;color:#aaa}
+.boss{border:1px solid #fff;padding:10px;margin-bottom:10px}
+.boss-bar{height:8px;border:1px solid #777;margin-top:8px}
+.boss-bar div{height:100%;background:#fff}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.96);align-items:center;justify-content:center;padding:20px}
+.overlay-content{width:min(450px,100%);border:1px solid #fff;padding:25px;text-align:center;background:#000}
+.overlay-content h2{letter-spacing:3px}
+#terminalOutput{height:150px;overflow-y:auto;font-size:12px;line-height:1.5;color:#fff;background:#000;border:1px solid #444;padding:8px;margin-bottom:8px}
+#terminalInput{width:100%;max-width:100%}
+.wire{min-width:65px}
+.ascii-art{color:#fff;font-family:"Courier New",monospace;font-size:12px;line-height:1.15;white-space:pre;overflow-x:auto;text-align:center;margin:12px auto;text-shadow:0 0 5px #aaa}
+.ascii-frame{border:1px dashed #666;padding:10px;margin-bottom:15px;background:#020202}
+.ascii-label{color:#aaa;font-size:10px;text-align:center;letter-spacing:3px;margin-bottom:5px}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.scanline{height:2px;width:100%;background:#fff;opacity:.25;animation:scan 3s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(50px)}}
+.ascii-event{margin:8px 0;border-bottom:1px solid #333;padding-bottom:8px}
+[style*="color"]{color:#fff!important}
+#overlay,#overlay *{color:#fff!important}
+@media(max-width:600px){
+body{padding:8px}
+.game{padding:12px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.shop-grid{grid-template-columns:1fr}
+h1{font-size:21px}
+.ascii-art{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="game">
+<header>
+<h1>PHONE_HACKER_404</h1>
+<div class="subtitle">LINUX TERMINAL // PHONE ACCESS SYSTEM v5.0</div>
+<div class="subtitle">UNAUTHORIZED ACCESS DETECTED</div>
+</header>
+
+<div class="ascii-frame">
+<div class="ascii-label">/// ROOT ACCESS TERMINAL ///</div>
+<pre class="ascii-art">
+       ______________________
+      /                     /|
+     /_____________________/ |
+     |  _________________  | |
+     | |                 | | |
+     | |   PHONE 404     | | |
+     | |                 | | |
+     | |   [ ACCESS ]    | | |
+     | |                 | | |
+     | |_________________| | |
+     |                     | /
+     |_____________________|/
+
+          _  _   ___   ___
+         | || | / _ \ | __|
+         | __ || (_) || _|
+         |_||_| \___/ |___
+</pre>
+<div class="ascii-label">SYSTEM ONLINE <span class="blink">█</span></div>
+</div>
+
+<div class="stats">
+<div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+<div class="stat"><span>TIME</span><strong id="time">60</strong></div>
+<div class="stat"><span>LEVEL</span><strong id="level">1</strong></div>
+<div class="stat"><span>RECORD</span><strong id="record">0</strong></div>
+</div>
+
+<div class="panel">
+<h2>/// TARGET DEVICE</h2>
+<div class="screen" id="target">Waiting for connection...</div>
+<div class="small">CONNECTION STATUS</div>
+<div class="progress"><div class="progress-inner" id="connectionBar"></div></div>
+</div>
+
+<div class="panel">
+<h2>/// HACKING INTERFACE</h2>
+<div id="challenge">
+<div class="challenge-title">SYSTEM READY</div>
+<div class="challenge-info">Нажми START, чтобы начать взлом.</div>
+</div>
+<div class="buttons">
+<button id="startBtn" onclick="start()">[ START ]</button>
+<button id="autoBtn" onclick="toggleAuto()">[ AUTO HACK: OFF ]</button>
+<button onclick="showHelp()">[ HELP ]</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>/// SHOP</h2>
+<div class="shop-grid">
+<div class="shop-item"><strong>01. SPEED BOOST</strong><div class="small">Ускоряет автоматический взлом</div><button onclick="buy('speed')">BUY — 100</button></div>
+<div class="shop-item"><strong>02. EXTRA TIME</strong><div class="small">Добавляет 20 секунд</div><button onclick="buy('time')">BUY — 80</button></div>
+<div class="shop-item"><strong>03. SHIELD</strong><div class="small">Защищает от одного штрафа</div><button onclick="buy('shield')">BUY — 120</button></div>
+<div class="shop-item"><strong>04. BONUS</strong><div class="small">Добавляет 50 очков</div><button onclick="buy('bonus')">BUY — 60</button></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>/// SECURITY SYSTEM</h2>
+<div>ALARM LEVEL: <strong id="alarm">0%</strong></div>
+<div class="progress"><div class="progress-inner" id="alarmBar"></div></div>
+<div id="bossArea"></div>
+</div>
+
+<div class="panel">
+<h2>/// SYSTEM TERMINAL</h2>
+<div id="terminalOutput">PHONE_HACKER_404 terminal initialized.<br>Type "help" for available commands.</div>
+<input id="terminalInput" placeholder="root@hacker:~$ command" autocomplete="off" spellcheck="false">
+<button onclick="runCommand()">EXECUTE</button>
+</div>
+
+<div class="panel"><h2>/// EVENT LOG</h2><div class="log" id="log"></div></div>
+
+<div class="panel">
+<h2>/// SYSTEM CONTROLS</h2>
+<button onclick="location.reload()">[ RESTART SYSTEM ]</button>
+<button onclick="resetRecord()">[ RESET RECORD ]</button>
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="overlay-content">
+<h2 id="overlayTitle">SYSTEM FAILURE</h2>
+<p id="overlayText"></p>
+<button onclick="closeOverlay()">[ CONTINUE ]</button>
+</div>
+</div>
+
+<script>
+"use strict";
+
+let score=0,time=60,level=1,alarm=0;
+let record=Number(localStorage.getItem("phoneHackerRecord"))||0;
+let running=false,auto=false,autoTimer=null,gameTimer=null,challenge=null;
+let speed=1,shield=0,bossHP=0,bossActive=false,missionCount=0;
+
+const words=["linux","kernel","system","access","root","server","network","hacker","cipher","matrix"];
+const targets=["ANDROID DEVICE","UNKNOWN SMARTPHONE","SECURE MOBILE NODE","ENCRYPTED PHONE","REMOTE DEVICE","ROOT ACCESS TERMINAL"];
+const $=id=>document.getElementById(id);
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+const asciiEvents=[
+`  [ ACCESS GRANTED ]
+
+       ___________
+      |  ROOT     |
+      |  ACCESS   |
+      |___________|
+
+       CONNECTION OK`,
+`  [ FIREWALL DETECTED ]
+
+       .--------.
+       |  LOCK  |
+       |   X    |
+       '--------'
+
+       SECURITY ACTIVE`,
+`  [ DATA TRANSFER ]
+
+       .----------.
+       | >>>>>>>  |
+       | >>>>>>>  |
+       | >>>>>>>  |
+       '----------'
+
+       DOWNLOADING...`,
+`  [ SYSTEM BREACHED ]
+
+        .-""""-.
+       / .--.  \\
+      | |    | |
+      | |____| |
+       \\      /
+        '----'
+
+       ACCESS OPEN`,
+`  [ UNKNOWN DEVICE ]
+
+       .--------.
+       |  ????  |
+       |  ????  |
+       |________|
+
+       SIGNAL FOUND`
+];
+
+function showAsciiEvent(){
+ const art=asciiEvents[rand(0,asciiEvents.length-1)];
+ const box=document.createElement("div");box.className="ascii-event";
+ const label=document.createElement("div");label.className="ascii-label";label.textContent="/// SYSTEM EVENT ///";
+ const pre=document.createElement("pre");pre.className="ascii-art";pre.textContent=art;
+ box.append(label,pre);$("log").prepend(box);
+}
+function log(message){
+ const line=document.createElement("div");line.textContent="> "+message;$("log").prepend(line);
+}
+function updateUI(){
+ $("score").textContent=score;
+ $("time").textContent=time;
+ $("level").textContent=level;
+ $("alarm").textContent=alarm+"%";
+ $("alarmBar").style.width=alarm+"%";
+ if(score>record){
+  record=score;
+  localStorage.setItem("phoneHackerRecord",record);
+ }
+ $("record").textContent=record;
+}
+function updateConnection(percent){
+ $("connectionBar").style.width=Math.max(0,Math.min(100,percent))+"%";
+}
+
+function start(){
+ if(running)return;
+ running=true;
+ score=0;time=60;level=1;alarm=0;missionCount=0;
+ bossHP=0;bossActive=false;shield=0;challenge=null;
+ $("startBtn").disabled=true;
+ $("target").textContent="Scanning network...";
+ $("log").innerHTML="";
+ $("bossArea").innerHTML="";
+ log("Connection established.");
+ log("Starting intrusion protocol...");
+ showAsciiEvent();
+ updateUI();
+ nextMission();
+ clearInterval(gameTimer);
+ gameTimer=setInterval(()=>{
+  if(!running)return;
+  time--;
+  updateUI();
+  if(time<=0)endGame("TIME LIMIT EXCEEDED");
+ },1000);
+}
+
+function nextMission(){
+ if(!running)return;
+ missionCount++;
+ if(missionCount%5===0){startBoss();return}
+ level=Math.floor(missionCount/3)+1;
+ $("target").textContent="TARGET: "+targets[rand(0,targets.length-1)]+"\nIP: 192.168."+rand(1,254)+"."+rand(1,254)+"\nSECURITY: "+(level>4?"HIGH":"NORMAL");
+ updateUI();
+ createChallenge();
+}
+
+function createChallenge(){
+ const types=["sequence","word","wire","math","pin"];
+ const type=types[rand(0,types.length-1)];
+ challenge={type,done:false,inputReady:false,answer:null,user:[]};
+ let html="";
+
+ if(type==="sequence"){
+  const length=Math.min(3+Math.floor(level/2),7);
+  const sequence=Array.from({length},()=>rand(1,9));
+  challenge.answer=sequence;
+  html=`
+  <div class="challenge-title">[ MEMORY SEQUENCE ]</div>
+  <div class="challenge-info">Запомни последовательность цифр.</div>
+  <div id="sequenceDisplay" class="screen">LOADING...</div>
+  <div class="challenge-info" id="sequenceStatus">Подожди...</div>
+  <div class="sequence" id="sequenceButtons"></div>`;
+
+ }else if(type==="word"){
+  const word=words[rand(0,words.length-1)];
+  const shuffled=word.split("").sort(()=>Math.random()-.5).join("");
+  challenge.answer=word;
+  html=`
+  <div class="challenge-title">[ DECRYPT WORD ]</div>
+  <div class="challenge-info">Расшифруй перемешанное слово.</div>
+  <div class="screen">ENCRYPTED: ${shuffled.toUpperCase()}</div>
+  <input id="wordInput" type="text" maxlength="20" placeholder="Введите слово" autocomplete="off" spellcheck="false">
+  <button type="button" onclick="checkWord()">DECRYPT</button>`;
+
+ }else if(type==="wire"){
+  const correct=rand(1,4);
+  challenge.answer=correct;
+  html=`
+  <div class="challenge-title">[ WIRE CONNECTION ]</div>
+  <div class="challenge-info">Выбери правильный канал подключения.</div>
+  <div class="buttons">${[1,2,3,4].map(n=>`<button class="wire" onclick="checkWire(${n})">WIRE ${n}</button>`).join("")}</div>`;
+
+ }else if(type==="math"){
+  const a=rand(5,20+level*2),b=rand(2,12+level),op=Math.random()>.5?"+":"-";
+  challenge.answer=op==="+"?a+b:a-b;
+  html=`
+  <div class="challenge-title">[ FIREWALL CALCULATION ]</div>
+  <div class="challenge-info">Реши математическую задачу.</div>
+  <div class="screen">${a} ${op} ${b} = ?</div>
+  <input id="mathInput" type="number" placeholder="Ответ" inputmode="numeric">
+  <button type="button" onclick="checkMath()">SUBMIT</button>`;
+
+ }else if(type==="pin"){
+  const pin=String(rand(100,999));
+  challenge.answer=pin;
+  html=`
+  <div class="challenge-title">[ PIN CRACKER ]</div>
+  <div class="challenge-info">Введи трёхзначный PIN-код.</div>
+  <div class="screen">PIN REQUIRED: ***</div>
+  <input id="pinInput" type="text" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off">
+  <button type="button" onclick="checkPin()">UNLOCK</button>`;
+ }
+
+ $("challenge").innerHTML=html;
+
+ if(type==="sequence"){
+  const buttons=$("sequenceButtons");
+  for(let n=1;n<=9;n++){
+   const btn=document.createElement("button");
+   btn.textContent=n;
+   btn.disabled=true;
+   btn.onclick=()=>sequenceClick(n);
+   buttons.appendChild(btn);
+  }
+
+  const display=$("sequenceDisplay");
+  let index=0;
+  display.textContent="3...";
+
+  const showSequence=()=>{
+   if(!running||challenge?.type!=="sequence"||challenge.done)return;
+
+   // ИСПРАВЛЕНИЕ: используем challenge.answer,
+   // чтобы не обращаться к переменной sequence вне её области видимости.
+   if(index<challenge.answer.length){
+    display.textContent=challenge.answer[index++];
+    setTimeout(showSequence,700);
+   }else{
+    display.textContent="SEQUENCE HIDDEN";
+    challenge.inputReady=true;
+    $("sequenceStatus").textContent="Введи последовательность.";
+    [...buttons.children].forEach(btn=>{
+     btn.disabled=false;
+    });
+   }
+  };
+
+  setTimeout(showSequence,800);
+ }
+}
+
+function sequenceClick(number){
+ if(!running||!challenge||challenge.done||challenge.type!=="sequence"||!challenge.inputReady)return;
+ challenge.user.push(number);
+ const index=challenge.user.length-1;
+
+ if(challenge.user[index]!==challenge.answer[index]){
+  failChallenge("WRONG SEQUENCE");
+  return;
+ }
+
+ $("sequenceStatus").textContent="PROGRESS: "+challenge.user.length+"/"+challenge.answer.length;
+
+ if(challenge.user.length===challenge.answer.length){
+  completeChallenge();
+ }
+}
+
+function checkWord(){
+ if(!running||!challenge||challenge.done||challenge.type!=="word")return;
+ const field=$("wordInput");
+ if(!field)return;
+ const value=field.value.trim().toLowerCase();
+ if(!value){field.focus();log("INPUT ERROR: EMPTY FIELD.");return}
+ if(value===challenge.answer)completeChallenge();
+ else failChallenge("DECRYPTION FAILED");
+}
+
+function checkMath(){
+ if(!running||!challenge||challenge.done||challenge.type!=="math")return;
+ const field=$("mathInput");
+ if(!field)return;
+ if(field.value.trim()===""){field.focus();return}
+ if(Number(field.value)===challenge.answer)completeChallenge();
+ else failChallenge("CALCULATION ERROR");
+}
+
+function checkPin(){
+ if(!running||!challenge||challenge.done||challenge.type!=="pin")return;
+ const field=$("pinInput");
+ if(!field)return;
+ const value=field.value.trim();
+ if(!value){field.focus();return}
+ if(value===challenge.answer)completeChallenge();
+ else failChallenge("INVALID PIN");
+}
+
+function checkWire(number){
+ if(!running||!challenge||challenge.done||challenge.type!=="wire")return;
+ if(number===challenge.answer)completeChallenge();
+ else failChallenge("WRONG CONNECTION");
+}
+
+$("challenge").addEventListener("keydown",event=>{
+ if(event.key!=="Enter")return;
+ const id=event.target.id;
+ if(id==="wordInput"){event.preventDefault();checkWord()}
+ else if(id==="mathInput"){event.preventDefault();checkMath()}
+ else if(id==="pinInput"){event.preventDefault();checkPin()}
+});
+
+$("terminalInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  runCommand();
+ }
+});
+
+function completeChallenge(){
+ if(!running||!challenge||challenge.done)return;
+ challenge.done=true;
+ const reward=25+level*5;
+ score+=reward;
+ alarm=Math.max(0,alarm-5);
+ time+=2;
+ log("ACCESS GRANTED. +"+reward+" points.");
+ if(Math.random()<.4)showAsciiEvent();
+ updateUI();
+ updateConnection(Math.min(100,missionCount*5));
+
+ if(bossActive){
+  bossHP--;
+  if(bossHP<=0){
+   bossActive=false;
+   score+=200;
+   time+=10;
+   log("BOSS DEFEATED. BONUS +200.");
+   showAsciiEvent();
+   $("bossArea").innerHTML="";
+  }else showBoss();
+ }
+
+ setTimeout(()=>{if(running)nextMission()},600);
+}
+
+function failChallenge(reason){
+ if(!running||!challenge||challenge.done)return;
+ challenge.done=true;
+
+ if(shield>0){
+  shield--;
+  log("SHIELD ACTIVATED. PENALTY BLOCKED.");
+ }else{
+  score=Math.max(0,score-10);
+  time=Math.max(0,time-3);
+  alarm=Math.min(100,alarm+15);
+  log("ERROR: "+reason+". PENALTY APPLIED.");
+ }
+
+ updateUI();
+ if(alarm>=100){endGame("SECURITY SYSTEM LOCKDOWN");return}
+ setTimeout(()=>{if(running)createChallenge()},500);
+}
+
+function solveChallenge(){
+ if(!running||!challenge||challenge.done)return;
+ if(challenge.type==="sequence"){
+  if(!challenge.inputReady)return;
+  challenge.user=[...challenge.answer];
+  completeChallenge();
+  return;
+ }
+ completeChallenge();
+}
+
+function toggleAuto(){
+ auto=!auto;
+ $("autoBtn").textContent="[ AUTO HACK: "+(auto?"ON":"OFF")+" ]";
+ clearInterval(autoTimer);
+
+ if(auto){
+  log("AUTO HACK ENABLED.");
+  autoTimer=setInterval(()=>{
+   if(!running||!auto)return;
+   if(challenge&&!challenge.done)solveChallenge();
+  },Math.max(250,1200/speed));
+ }else{
+  log("AUTO HACK DISABLED.");
+ }
+}
+
+function buy(type){
+ const prices={speed:100,time:80,shield:120,bonus:60};
+ const price=prices[type];
+ if(score<price){log("SHOP ERROR: NOT ENOUGH POINTS.");return}
+ score-=price;
+
+ if(type==="speed"){
+  speed=Math.min(5,speed+1);
+  log("SPEED BOOST PURCHASED.");
+  if(auto){toggleAuto();toggleAuto()}
+ }
+ if(type==="time"){time+=20;log("EXTRA TIME +20 SEC.")}
+ if(type==="shield"){shield++;log("SHIELD ACTIVATED.")}
+ if(type==="bonus"){score+=50;log("BONUS +50 POINTS.")}
+ updateUI();
+}
+
+function startBoss(){
+ bossActive=true;
+ bossHP=3+Math.floor(level/2);
+ $("target").textContent=
+ "  [ FIREWALL BOSS DETECTED ]\n"+
+ "       .------------.\n"+
+ "       |  SECURITY  |\n"+
+ "       |   LOCKED   |\n"+
+ "       '------------'\n"+
+ " HIGH SECURITY TARGET";
+ log("WARNING: BOSS FIREWALL DETECTED.");
+ showAsciiEvent();
+ showBoss();
+ createChallenge();
+}
+
+function showBoss(){
+ $("bossArea").innerHTML=`
+ <div class="boss">
+ <strong>FIREWALL BOSS</strong>
+ <div class="small">FIREWALL INTEGRITY: ${bossHP}</div>
+ <div class="boss-bar"><div style="width:${bossHP/(3+Math.floor(level/2))*100}%"></div></div>
+ </div>`;
+}
+
+function endGame(reason){
+ running=false;
+ auto=false;
+ clearInterval(gameTimer);
+ clearInterval(autoTimer);
+ $("startBtn").disabled=false;
+ $("autoBtn").textContent="[ AUTO HACK: OFF ]";
+ $("overlayTitle").textContent="SYSTEM FAILURE";
+ $("overlayText").textContent=reason+"\nFINAL SCORE: "+score;
+ $("overlay").style.display="flex";
+ log("SESSION TERMINATED: "+reason);
+ showAsciiEvent();
+}
+
+function closeOverlay(){
+ $("overlay").style.display="none";
+}
+
+function resetRecord(){
+ if(!confirm("Сбросить рекорд?"))return;
+ record=0;
+ localStorage.removeItem("phoneHackerRecord");
+ updateUI();
+ log("RECORD RESET.");
+}
+
+function showHelp(){
+ $("overlayTitle").textContent="SYSTEM HELP";
+ $("overlayText").textContent=
+ "Выполняй мини-игры, чтобы взламывать телефоны.\n"+
+ "Зарабатывай очки и покупай улучшения.\n"+
+ "Следи за временем и уровнем тревоги.\n"+
+ "Каждая пятая миссия — босс.\n"+
+ "AUTO HACK автоматически решает задания.\n"+
+ "В терминале доступны команды help, scan, hack, auto, status, shop, clear.";
+ $("overlay").style.display="flex";
+}
+
+function runCommand(){
+ const input=$("terminalInput");
+ const command=input.value.trim().toLowerCase();
+ if(!command)return;
+ const output=$("terminalOutput");
+
+ function print(text){
+  const line=document.createElement("div");
+  line.textContent="> "+text;
+  output.appendChild(line);
+ }
+
+ print("root@hacker:~$ "+command);
+
+ switch(command){
+  case "help":
+   print("AVAILABLE COMMANDS:");
+   print("help - show commands");
+   print("scan - scan target device");
+   print("hack - start hacking");
+   print("auto - toggle auto hack");
+   print("status - show system status");
+   print("clear - clear terminal");
+   print("shop - show shop information");
+   break;
+
+  case "scan":
+   print("Scanning network...");
+   print("Target: "+targets[rand(0,targets.length-1)]);
+   print("Ports: 22, 80, 443, 8080");
+   print("Vulnerability detected.");
+   showAsciiEvent();
+   break;
+
+  case "hack":
+   if(!running)start();
+   else solveChallenge();
+   print("HACKING PROCESS INITIATED.");
+   break;
+
+  case "auto":
+   toggleAuto();
+   print("AUTO HACK TOGGLED.");
+   break;
+
+  case "status":
+   print("RUNNING: "+running);
+   print("SCORE: "+score);
+   print("TIME: "+time);
+   print("LEVEL: "+level);
+   print("ALARM: "+alarm+"%");
+   print("SHIELDS: "+shield);
+   break;
+
+  case "shop":
+   print("SHOP: speed / time / shield / bonus");
+   print("Use buttons in SHOP section to purchase.");
+   break;
+
+  case "clear":
+   output.innerHTML="";
+   break;
+
+  default:
+   print("COMMAND NOT FOUND: "+command);
+   print("Type help for available commands.");
+ }
+
+ output.scrollTop=output.scrollHeight;
+ input.value="";
+ input.focus();
+}
+
+updateUI();
+log("SYSTEM INITIALIZED.");
+</script>
+</body>
+</html>
